@@ -1,0 +1,129 @@
+/* ===== MONEYCONTROL 2026 STYLE ===== */
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #1b1b3a, #24243e);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: #ffffff;
+}
+
+/* Контейнер */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Заголовок */
+h2 {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Кнопки */
+.btn {
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+}
+
+.btn-success:hover {
+    transform: scale(1.05);
+}
+
+.btn-danger {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(45deg, #f7971e, #ffd200);
+    border: none;
+}
+
+/* Інпути */
+.form-control {
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 10px #00c6ff;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+/* Таблиця */
+.table {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table th {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.table td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Загальна сума */
+h4 {
+    background: linear-gradient(45deg, #00ff99, #00c6ff);
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* Для мобільних - плавний адаптивний контейнер */
+@media (max-width: 576px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .form-control {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+
+/* Прогрес-бар бюджету */
+.progress {
+    height: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 576px) {
+    .form-control, .btn {
+        font-size: 18px; /* щоб було читабельно */
+        padding: 12px;
+    }
+
+    h2, h4, h5 {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}

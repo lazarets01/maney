@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST">
+    <input name="amount" value="{{ expense.amount }}" class="form-control mb-2">
+    <input name="category" value="{{ expense.category }}" class="form-control mb-2">
+    <input name="description" value="{{ expense.description }}" class="form-control mb-2">
+    <input name="date" type="date" value="{{ expense.date }}" class="form-control mb-2">
+    <button class="btn btn-primary w-100">Зберегти</button>
+</form>
+
+{% endblock %}
