@@ -15,8 +15,6 @@ db.init_app(app)
 with app.app_context():
     db.create_all()
 
-
-# Головна
 @app.route('/')
 def index():
     if 'user_id' not in session:
@@ -24,7 +22,6 @@ def index():
     return redirect('/expenses')
 
 
-# Реєстрація
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
@@ -40,7 +37,6 @@ def register():
     return render_template('register.html')
 
 
-# Логін
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -55,28 +51,23 @@ def login():
 
     return render_template('login.html')
 
-
-# Вихід
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect('/login')
 
 
-# Витрати
 @app.route('/expenses', methods=['GET', 'POST'])
 def expenses():
     # Якщо користувач не авторизований
     if 'user_id' not in session:
         return redirect('/login')
 
-    # Отримуємо користувача
     user = User.query.get(session['user_id'])
     if not user:
         session.clear()
         return redirect('/login')
 
-    # Додаємо нову витрату
     if request.method == 'POST':
         amount = float(request.form['amount'])
         category = request.form['category']
@@ -99,7 +90,6 @@ def expenses():
         db.session.add(expense)
         db.session.commit()
 
-    # Витрати тільки за поточний місяць
     now = datetime.now()
     start_month = datetime(now.year, now.month, 1)
     expenses = Expense.query.filter(
@@ -123,7 +113,7 @@ def expenses():
 
 
 
-# Видалення
+
 @app.route('/delete/<int:id>')
 def delete(id):
     expense = Expense.query.get(id)
@@ -132,7 +122,7 @@ def delete(id):
     return redirect('/expenses')
 
 
-# Редагування
+
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
 def edit(id):
     expense = Expense.query.get(id)
